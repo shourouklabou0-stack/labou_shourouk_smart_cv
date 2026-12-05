@@ -1,0 +1,551 @@
+
+// =====================================
+// SMART CV BUILDER - JAVASCRIPT
+// =====================================
+
+
+// Variables pour gérer la photo
+let currentPhotoFile = null;
+let currentPhotoURL = null;
+
+
+// =====================================
+// 1. FONCTIONS UTILITAIRES
+// =====================================
+
+// Récupérer la valeur d'un champ
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+// Récupérer les cases cochées
+function getChecked(name) {
+    return Array.from(
+        document.querySelectorAll(`input[name="${name}"]:checked`)
+    ).map(input => input.value);
+}
+
+// Récupérer un bouton radio sélectionné
+function getRadio(name) {
+    const selected = document.querySelector(
+        `input[name="${name}"]:checked`
+    );
+
+    return selected ? selected.value : "";
+}
+
+// Afficher une information dans le CV
+function display(id, value, defaultText = "Non renseigné") {
+    document.getElementById(id).textContent =
+        value || defaultText;
+}
+
+
+// =====================================
+// 2. VALIDATION DU FORMULAIRE
+// =====================================
+
+function validateForm() {
+
+    const form = document.getElementById("cvForm");
+
+    const lastname = document.getElementById("lastname");
+    const firstname = document.getElementById("firstname");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const birthdate = document.getElementById("birthdate");
+    const city = document.getElementById("city");
+    const nationality = document.getElementById("nationality");
+    const linkedin = document.getElementById("linkedin");
+    const website = document.getElementById("website");
+
+    const studyStart = document.getElementById("studyStart");
+    const studyEnd = document.getElementById("studyEnd");
+
+    const workStart = document.getElementById("workStart");
+    const workEnd = document.getElementById("workEnd");
+
+    // Effacer les anciens messages d'erreur
+    form.querySelectorAll("input, select, textarea").forEach(input => {
+        input.setCustomValidity("");
+    });
+
+
+    // Expression régulière : lettres, espaces, tirets et apostrophes
+    const namePattern = /^[\p{L}\s'-]+$/u;
+
+
+    // Vérification du nom
+    if (lastname.value.trim() === "") {
+
+        lastname.setCustomValidity("Le nom est obligatoire.");
+
+    } else if (!namePattern.test(lastname.value.trim())) {
+
+        lastname.setCustomValidity(
+            "Le nom doit contenir uniquement des lettres."
+        );
+    }
+
+
+    // Vérification du prénom
+    if (firstname.value.trim() === "") {
+
+        firstname.setCustomValidity("Le prénom est obligatoire.");
+
+    } else if (!namePattern.test(firstname.value.trim())) {
+
+        firstname.setCustomValidity(
+            "Le prénom doit contenir uniquement des lettres."
+        );
+    }
+
+
+    // Vérification de la ville
+    if (city.value.trim() !== "" &&
+        !namePattern.test(city.value.trim())) {
+
+        city.setCustomValidity(
+            "La ville doit contenir uniquement des lettres."
+        );
+    }
+
+
+    // Vérification de la nationalité
+    if (nationality.value.trim() !== "" &&
+        !namePattern.test(nationality.value.trim())) {
+
+        nationality.setCustomValidity(
+            "Veuillez saisir une nationalité valide."
+        );
+    }
+
+
+    // Vérification de l'email
+    if (email.value.trim() === "") {
+
+        email.setCustomValidity(
+            "L'adresse email est obligatoire."
+        );
+
+    } else if (!email.validity.valid) {
+
+        email.setCustomValidity(
+            "Veuillez saisir une adresse email valide."
+        );
+    }
+
+
+    // Vérification du téléphone
+    const digits = phone.value.replace(/\D/g, "");
+
+    if (phone.value.trim() === "") {
+
+        phone.setCustomValidity(
+            "Le numéro de téléphone est obligatoire."
+        );
+
+    } else if (
+        !/^[+0-9\s().-]+$/.test(phone.value) ||
+        digits.length < 8 ||
+        digits.length > 15
+    ) {
+
+        phone.setCustomValidity(
+            "Le téléphone doit contenir entre 8 et 15 chiffres."
+        );
+    }
+
+
+    // Vérification de la date de naissance
+    if (birthdate.value) {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        const todayString = `${year}-${month}-${day}`;
+
+        if (birthdate.value > todayString) {
+
+            birthdate.setCustomValidity(
+                "La date de naissance ne peut pas être dans le futur."
+            );
+        }
+    }
+
+
+    // Vérification des liens
+    function checkURL(input, message) {
+
+        if (input.value.trim() === "") {
+            return;
+        }
+
+        try {
+
+            const url = new URL(input.value);
+
+            if (
+                !["http:", "https:"].includes(url.protocol) ||
+                !url.hostname.includes(".")
+            ) {
+                throw new Error();
+            }
+
+        } catch {
+
+            input.setCustomValidity(message);
+        }
+    }
+
+    checkURL(
+        linkedin,
+        "Veuillez saisir un lien LinkedIn valide (https://...)."
+    );
+
+    checkURL(
+        website,
+        "Veuillez saisir un site web valide (https://...)."
+    );
+
+
+    // Vérification des dates de formation
+    if (
+        studyStart.value &&
+        studyEnd.value &&
+        studyEnd.value < studyStart.value
+    ) {
+
+        studyEnd.setCustomValidity(
+            "La date de fin doit être après la date de début."
+        );
+    }
+
+
+    // Vérification des dates d'expérience
+    const currentlyWorking =
+        document.getElementById("currentlyWorking").checked;
+
+    if (
+        !currentlyWorking &&
+        workStart.value &&
+        workEnd.value &&
+        workEnd.value < workStart.value
+    ) {
+
+        workEnd.setCustomValidity(
+            "La date de fin doit être après la date de début."
+        );
+    }
+
+
+    // Afficher les erreurs ou autoriser la génération
+    return form.reportValidity();
+}
+
+
+// =====================================
+// 3. GÉNÉRER LE CV
+// =====================================
+
+function generateCV() {
+
+    // 1. Informations personnelles
+    const firstname = getValue("firstname");
+    const lastname = getValue("lastname");
+
+    const fullName = `${firstname} ${lastname}`.trim();
+
+    display("cv-name", fullName, "Votre nom complet");
+
+    display(
+        "cv-job",
+        getValue("jobTitle"),
+        "Votre titre professionnel"
+    );
+
+    const contact = [
+        getValue("email"),
+        getValue("phone"),
+        getValue("address"),
+        getValue("city")
+    ].filter(Boolean).join(" | ");
+
+    display(
+        "cv-contact",
+        contact,
+        "Email | Téléphone | Adresse"
+    );
+
+
+    // 2. Profil professionnel
+    const profile = [
+        getValue("profile"),
+        getValue("status")
+            ? "Situation : " + getValue("status")
+            : ""
+    ].filter(Boolean).join("\n");
+
+    display("cv-profile", profile);
+
+
+    // 3. Formation
+    const education = [
+        getValue("degree"),
+        getValue("speciality"),
+        getValue("school"),
+
+        getValue("studyStart") || getValue("studyEnd")
+            ? "Période : " + [
+                getValue("studyStart"),
+                getValue("studyEnd")
+            ].filter(Boolean).join(" - ")
+            : "",
+
+        getValue("certifications")
+            ? "Certifications : " + getValue("certifications")
+            : ""
+
+    ].filter(Boolean).join("\n");
+
+    display("cv-education", education);
+
+
+    // 4. Expérience professionnelle
+    const workPeriod = [
+        getValue("workStart"),
+
+        document.getElementById("currentlyWorking").checked
+            ? "Présent"
+            : getValue("workEnd")
+
+    ].filter(Boolean).join(" - ");
+
+    const experience = [
+        getValue("position"),
+        getValue("company"),
+        getValue("contract"),
+        workPeriod,
+        getValue("experience")
+
+    ].filter(Boolean).join("\n");
+
+    display("cv-experience", experience);
+
+
+    // 5. Compétences
+    const skills = getChecked("skills");
+
+    if (getValue("otherSkills")) {
+        skills.push(getValue("otherSkills"));
+    }
+
+    if (getValue("computerLevel")) {
+        skills.push(
+            "Niveau informatique : " + getValue("computerLevel")
+        );
+    }
+
+    display("cv-skills", skills.join(" • "));
+
+
+    // 6. Langues
+    const languages = [
+        getValue("mainLanguage"),
+
+        getValue("frenchLevel")
+            ? "Français : " + getValue("frenchLevel")
+            : "",
+
+        getValue("englishLevel")
+            ? "Anglais : " + getValue("englishLevel")
+            : "",
+
+        getValue("otherLanguages")
+
+    ].filter(Boolean);
+
+    display("cv-languages", languages.join("\n"));
+
+
+    // 7. Disponibilité
+    const availability = [
+        getRadio("workType"),
+        getRadio("availability")
+    ].filter(Boolean).join(" - ");
+
+    display("cv-availability", availability);
+
+
+    // 8. Centres d'intérêt
+    const interests = getChecked("interests");
+
+    if (getValue("otherInterests")) {
+        interests.push(getValue("otherInterests"));
+    }
+
+    display("cv-interests", interests.join(" • "));
+
+
+    // 9. Couleur du CV
+    const color = getValue("themeColor");
+
+    document.documentElement.style.setProperty(
+        "--main-color",
+        color
+    );
+
+
+    // 10. Choix du modèle
+    const cv = document.getElementById("cv");
+
+    cv.classList.remove("modern", "elegant");
+
+    const template = getValue("template");
+
+    if (template === "modern" || template === "elegant") {
+        cv.classList.add(template);
+    }
+
+
+    // 11. Afficher ou cacher la photo
+    const photo = document.getElementById("cv-photo");
+
+    const photoFile = document.getElementById("photo").files[0];
+
+    const showPhoto = getRadio("showPhoto");
+
+    if (photoFile && showPhoto === "yes") {
+
+        // Créer une nouvelle URL seulement si la photo change
+        if (photoFile !== currentPhotoFile) {
+
+            if (currentPhotoURL) {
+                URL.revokeObjectURL(currentPhotoURL);
+            }
+
+            currentPhotoURL = URL.createObjectURL(photoFile);
+            currentPhotoFile = photoFile;
+        }
+
+        photo.src = currentPhotoURL;
+        photo.style.display = "inline-block";
+
+    } else {
+
+        if (currentPhotoURL) {
+            URL.revokeObjectURL(currentPhotoURL);
+        }
+
+        currentPhotoURL = null;
+        currentPhotoFile = null;
+
+        photo.removeAttribute("src");
+        photo.style.display = "none";
+    }
+}
+
+
+// =====================================
+// 4. MISE À JOUR AUTOMATIQUE
+// =====================================
+
+const form = document.getElementById("cvForm");
+
+// Mise à jour lorsque l'utilisateur écrit
+form.addEventListener("input", function(event) {
+
+    // Effacer l'ancien message d'erreur du champ modifié
+    if (event.target.setCustomValidity) {
+        event.target.setCustomValidity("");
+    }
+
+    generateCV();
+});
+
+// Mise à jour lorsque l'utilisateur change une option
+form.addEventListener("change", function(event) {
+
+    if (event.target.setCustomValidity) {
+        event.target.setCustomValidity("");
+    }
+
+    generateCV();
+});
+
+
+// =====================================
+// 5. RÉINITIALISER LE FORMULAIRE
+// =====================================
+
+form.addEventListener("reset", function() {
+
+    setTimeout(function() {
+
+        // Réinitialiser les informations
+        document.getElementById("cv-name").textContent =
+            "Votre nom complet";
+
+        document.getElementById("cv-job").textContent =
+            "Votre titre professionnel";
+
+        document.getElementById("cv-contact").textContent =
+            "Email | Téléphone | Adresse";
+
+
+        // Réinitialiser les sections
+        const sections = [
+            "cv-profile",
+            "cv-education",
+            "cv-experience",
+            "cv-skills",
+            "cv-languages",
+            "cv-availability",
+            "cv-interests"
+        ];
+
+        sections.forEach(function(id) {
+
+            document.getElementById(id).textContent =
+                "Non renseigné";
+        });
+
+
+        // Réinitialiser la photo
+        const photo = document.getElementById("cv-photo");
+
+        if (currentPhotoURL) {
+            URL.revokeObjectURL(currentPhotoURL);
+        }
+
+        currentPhotoURL = null;
+        currentPhotoFile = null;
+
+        photo.removeAttribute("src");
+        photo.style.display = "none";
+
+
+        // Réinitialiser le modèle
+        document.getElementById("cv").classList.remove(
+            "modern",
+            "elegant"
+        );
+
+
+        // Réinitialiser la couleur
+        document.documentElement.style.setProperty(
+            "--main-color",
+            "#263c66"
+        );
+
+
+        // Effacer les messages de validation
+        form.querySelectorAll("input, select, textarea").forEach(input => {
+            input.setCustomValidity("");
+        });
+
+    }, 0);
+});

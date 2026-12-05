@@ -1,0 +1,340 @@
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --main-color: #263c66;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f8;
+    color: #303747;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #263c66, #7656a6);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #e4e7f5;
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 1450px;
+    margin: 30px auto;
+    padding: 0 20px;
+    align-items: start;
+}
+
+.form-section,
+.preview-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.form-section > h2,
+.preview-section > h2 {
+    color: var(--main-color);
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+/* FIELDSETS */
+fieldset {
+    border: 1px solid #dce1eb;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 22px;
+}
+
+legend {
+    color: var(--main-color);
+    font-weight: bold;
+    padding: 0 10px;
+    font-size: 17px;
+}
+
+/* LABELS */
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 6px;
+    color: #414b60;
+}
+
+/* INPUTS */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d3d9e5;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fbfcff;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #667fc2;
+    box-shadow: 0 0 0 3px rgba(102,127,194,0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 7px;
+    accent-color: var(--main-color);
+}
+
+input[type="color"] {
+    height: 48px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    background: var(--main-color);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+    box-shadow: 0 5px 12px rgba(38,60,102,0.2);
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-buttons button[type="reset"] {
+    background: #e7eaf1;
+    color: #303747;
+}
+
+/* CV PREVIEW */
+.preview-section {
+    position: sticky;
+    top: 15px;
+}
+
+.cv {
+    background: white;
+    border: 1px solid #e0e4ec;
+    padding: 35px;
+    min-height: 650px;
+    color: #333;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+#cv-photo-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#cv-photo {
+    border: 4px solid var(--main-color);
+}
+
+.cv h1 {
+    color: var(--main-color);
+    font-size: 28px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.cv h3 {
+    color: var(--main-color);
+    font-size: 17px;
+    margin-top: 23px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--main-color);
+    padding-bottom: 5px;
+}
+
+.cv p {
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+#cv-job,
+#cv-contact {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.cv hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+/* TEMPLATE OPTIONS */
+.cv.modern {
+    border-left: 9px solid var(--main-color);
+}
+
+.cv.elegant {
+    font-family: Georgia, serif;
+    border-top: 8px solid var(--main-color);
+}
+
+.preview-section > button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-section {
+        position: static;
+    }
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 0 10px;
+    }
+
+    .form-section,
+    .preview-section {
+        padding: 15px;
+    }
+
+    .cv {
+        padding: 18px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+}
+
+/* PRINT PDF */
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    header,
+    .form-section,
+    .preview-section > h2,
+    .preview-section > button {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .preview-section {
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .cv {
+        border: none;
+        box-shadow: none;
+        min-height: auto;
+        padding: 10px;
+    }
+
+    .cv h1,
+    .cv h3 {
+        color: var(--main-color) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+/* EXTRA IMPROVEMENTS */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Better button accessibility */
+button:focus-visible {
+    outline: 3px solid #9aafe8;
+    outline-offset: 3px;
+}
+
+/* Better form spacing */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: #eeeeee;
+    cursor: not-allowed;
+}
+
+/* Prevent CV content from breaking awkwardly when printing */
+.cv h3 {
+    break-after: avoid;
+}
+
+.cv p {
+    orphans: 3;
+    widows: 3;
+}

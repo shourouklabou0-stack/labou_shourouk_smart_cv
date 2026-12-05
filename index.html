@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>✦ Smart CV Builder</h1>
+    <p>Créez votre CV professionnel en quelques minutes</p>
+</header>
+
+<main class="container">
+
+    <!-- FORMULAIRE -->
+    <section class="form-section">
+
+        <h2>📝 Création de votre CV</h2>
+
+        <form id="cvForm">
+
+            <!-- 1. Informations personnelles -->
+            <fieldset>
+                <legend>1. Informations personnelles</legend>
+
+                <label>Photo de profil</label>
+                <input type="file" id="photo" accept="image/*">
+
+                <label>Nom</label>
+                <input type="text" id="lastname"
+                    placeholder="Votre nom" required>
+
+                <label>Prénom</label>
+                <input type="text" id="firstname"
+                    placeholder="Votre prénom" required>
+
+                <label>Date de naissance</label>
+                <input type="date" id="birthdate">
+
+                <label>Adresse e-mail</label>
+                <input type="email" id="email"
+                    placeholder="exemple@gmail.com" required>
+
+                <label>Téléphone</label>
+                <input type="tel" id="phone"
+                    placeholder="+216 XX XXX XXX" required>
+
+                <label>Adresse</label>
+                <input type="text" id="address"
+                    placeholder="Votre adresse">
+
+                <label>Ville</label>
+                <input type="text" id="city"
+                    placeholder="Votre ville">
+
+                <label>Nationalité</label>
+                <input type="text" id="nationality"
+                    placeholder="Votre nationalité">
+
+                <label>LinkedIn (facultatif)</label>
+                <input type="url" id="linkedin"
+                    placeholder="https://linkedin.com/...">
+
+                <label>Site web / Portfolio</label>
+                <input type="url" id="website"
+                    placeholder="https://...">
+
+            </fieldset>
+
+            <!-- 2. Profil professionnel -->
+            <fieldset>
+                <legend>2. Profil professionnel</legend>
+
+                <label>Titre professionnel</label>
+                <input type="text" id="jobTitle"
+                    placeholder="Ex: Développeur Web">
+
+                <label>À propos de moi</label>
+                <textarea id="profile" rows="5"
+                    placeholder="Présentez votre parcours et vos objectifs..."></textarea>
+
+                <label>Situation actuelle</label>
+                <select id="status">
+                    <option value="">-- Choisir --</option>
+                    <option>Étudiant(e)</option>
+                    <option>Diplômé(e)</option>
+                    <option>En recherche d'emploi</option>
+                    <option>Employé(e)</option>
+                    <option>Indépendant(e)</option>
+                </select>
+            </fieldset>
+
+            <!-- 3. Formation académique -->
+            <fieldset>
+                <legend>3. Formation académique</legend>
+
+                <label>Diplôme</label>
+                <input type="text" id="degree"
+                    placeholder="Ex: Licence en informatique">
+
+                <label>Établissement</label>
+                <input type="text" id="school"
+                    placeholder="Nom de l'établissement">
+
+                <label>Spécialité</label>
+                <input type="text" id="speciality"
+                    placeholder="Votre spécialité">
+
+                <label>Date de début</label>
+                <input type="month" id="studyStart">
+
+                <label>Date de fin</label>
+                <input type="month" id="studyEnd">
+
+                <label>Autres formations / Certifications</label>
+                <textarea id="certifications"
+                    placeholder="Ajoutez vos autres diplômes ou certifications..."></textarea>
+            </fieldset>
+
+            <!-- 4. Expérience professionnelle -->
+            <fieldset>
+                <legend>4. Expérience professionnelle</legend>
+
+                <label>Poste occupé</label>
+                <input type="text" id="position"
+                    placeholder="Ex: Assistante commerciale">
+
+                <label>Nom de l'entreprise</label>
+                <input type="text" id="company"
+                    placeholder="Nom de l'entreprise">
+
+                <label>Type de contrat</label>
+                <select id="contract">
+                    <option value="">-- Choisir --</option>
+                    <option>Stage</option>
+                    <option>CDI</option>
+                    <option>CDD</option>
+                    <option>Freelance</option>
+                    <option>Travail saisonnier</option>
+                    <option>Bénévolat</option>
+                </select>
+
+                <label>Date de début</label>
+                <input type="month" id="workStart">
+
+                <label>Date de fin</label>
+                <input type="month" id="workEnd">
+
+                <label>
+                    <input type="checkbox" id="currentlyWorking">
+                    Je travaille actuellement ici
+                </label>
+
+                <label>Description des missions</label>
+                <textarea id="experience"
+                    placeholder="Décrivez vos responsabilités et vos missions..."></textarea>
+            </fieldset>
+
+            <!-- 5. Compétences -->
+            <fieldset>
+                <legend>5. Compétences</legend>
+
+                <p>Choisissez vos compétences :</p>
+
+                <label>
+                    <input type="checkbox" name="skills" value="HTML">
+                    HTML
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="CSS">
+                    CSS
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="JavaScript">
+                    JavaScript
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="Python">
+                    Python
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="C++">
+                    C++
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="Communication">
+                    Communication
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="Travail en équipe">
+                    Travail en équipe
+                </label>
+
+                <label>
+                    <input type="checkbox" name="skills" value="Gestion du temps">
+                    Gestion du temps
+                </label>
+
+                <label>Autres compétences</label>
+                <textarea id="otherSkills"
+                    placeholder="Autres compétences..."></textarea>
+
+                <label>Niveau informatique</label>
+                <select id="computerLevel">
+                    <option value="">-- Choisir --</option>
+                    <option>Débutant</option>
+                    <option>Intermédiaire</option>
+                    <option>Avancé</option>
+                    <option>Expert</option>
+                </select>
+            </fieldset>
+
+            <!-- 6. Langues -->
+            <fieldset>
+                <legend>6. Langues</legend>
+
+                <label>Langue principale</label>
+                <select id="mainLanguage">
+                    <option value="">-- Choisir --</option>
+                    <option>Arabe</option>
+                    <option>Français</option>
+                    <option>Anglais</option>
+                    <option>Espagnol</option>
+                    <option>Allemand</option>
+                    <option>Italien</option>
+                    <option>Autre</option>
+                </select>
+
+                <label>Niveau en français</label>
+                <select id="frenchLevel">
+                    <option value="">-- Choisir --</option>
+                    <option>A1 - Débutant</option>
+                    <option>A2 - Élémentaire</option>
+                    <option>B1 - Intermédiaire</option>
+                    <option>B2 - Intermédiaire avancé</option>
+                    <option>C1 - Avancé</option>
+                    <option>C2 - Maîtrise</option>
+                </select>
+
+                <label>Niveau en anglais</label>
+                <select id="englishLevel">
+                    <option value="">-- Choisir --</option>
+                    <option>A1 - Débutant</option>
+                    <option>A2 - Élémentaire</option>
+                    <option>B1 - Intermédiaire</option>
+                    <option>B2 - Intermédiaire avancé</option>
+                    <option>C1 - Avancé</option>
+                    <option>C2 - Maîtrise</option>
+                </select>
+
+                <label>Autres langues</label>
+                <input type="text" id="otherLanguages"
+                    placeholder="Ex: Italien - B1">
+            </fieldset>
+
+            <!-- 7. Disponibilité -->
+            <fieldset>
+                <legend>7. Disponibilité</legend>
+
+                <p>Type de travail recherché :</p>
+
+                <label>
+                    <input type="radio" name="workType" value="Présentiel">
+                    Présentiel
+                </label>
+
+                <label>
+                    <input type="radio" name="workType" value="À distance">
+                    À distance
+                </label>
+
+                <label>
+                    <input type="radio" name="workType" value="Hybride">
+                    Hybride
+                </label>
+
+                <p>Disponibilité :</p>
+
+                <label>
+                    <input type="radio" name="availability" value="Immédiate">
+                    Immédiate
+                </label>
+
+                <label>
+                    <input type="radio" name="availability" value="Dans un mois">
+                    Dans un mois
+                </label>
+
+                <label>
+                    <input type="radio" name="availability" value="À négocier">
+                    À négocier
+                </label>
+            </fieldset>
+
+            <!-- 8. Centres d'intérêt -->
+            <fieldset>
+                <legend>8. Centres d'intérêt</legend>
+
+                <label>
+                    <input type="checkbox" name="interests" value="Lecture">
+                    Lecture
+                </label>
+
+                <label>
+                    <input type="checkbox" name="interests" value="Sport">
+                    Sport
+                </label>
+
+                <label>
+                    <input type="checkbox" name="interests" value="Voyage">
+                    Voyage
+                </label>
+
+                <label>
+                    <input type="checkbox" name="interests" value="Technologie">
+                    Technologie
+                </label>
+
+                <label>
+                    <input type="checkbox" name="interests" value="Photographie">
+                    Photographie
+                </label>
+
+                <label>
+                    <input type="checkbox" name="interests" value="Musique">
+                    Musique
+                </label>
+
+                <label>Autres centres d'intérêt</label>
+                <input type="text" id="otherInterests"
+                    placeholder="Autres loisirs...">
+            </fieldset>
+
+            <!-- 9. Personnalisation du CV -->
+            <fieldset>
+                <legend>9. Personnalisation du CV</legend>
+
+                <label>Choisir un modèle</label>
+                <select id="template">
+                    <option value="classic">Classique</option>
+                    <option value="modern">Moderne</option>
+                    <option value="elegant">Élégant</option>
+                </select>
+
+                <label>Couleur principale</label>
+                <input type="color" id="themeColor" value="#263c66">
+
+                <label>Afficher la photo dans le CV ?</label>
+
+                <label>
+                    <input type="radio" name="showPhoto" value="yes" checked>
+                    Oui
+                </label>
+
+                <label>
+                    <input type="radio" name="showPhoto" value="no">
+                    Non
+                </label>
+            </fieldset>
+
+            <!-- Boutons -->
+            <div class="form-buttons">
+
+                <button type="button"
+                    onclick="if(validateForm()) generateCV()">
+                    Générer mon CV
+                </button>
+
+                <button type="reset">
+                    ↻ Réinitialiser
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- APERÇU DU CV -->
+    <section class="preview-section">
+
+        <h2>👀 Aperçu de votre CV</h2>
+
+        <div class="cv" id="cv">
+
+            <div id="cv-photo-container">
+                <img id="cv-photo"
+                    alt="Photo de profil"
+                    style="display:none; width:110px; height:110px; object-fit:cover; border-radius:50%;">
+            </div>
+
+            <h1 id="cv-name">Votre nom complet</h1>
+
+            <h3 id="cv-job">Votre titre professionnel</h3>
+
+            <p id="cv-contact">
+                Email | Téléphone | Adresse
+            </p>
+
+            <hr>
+
+            <h3>Profil professionnel</h3>
+            <p id="cv-profile">
+                Votre profil apparaîtra ici.
+            </p>
+
+            <h3>Formation</h3>
+            <p id="cv-education">
+                Votre formation apparaîtra ici.
+            </p>
+
+            <h3>Expérience professionnelle</h3>
+            <p id="cv-experience">
+                Votre expérience apparaîtra ici.
+            </p>
+
+            <h3>Compétences</h3>
+            <p id="cv-skills">
+                Vos compétences apparaîtront ici.
+            </p>
+
+            <h3>Langues</h3>
+            <p id="cv-languages">
+                Vos langues apparaîtront ici.
+            </p>
+
+            <h3>Disponibilité</h3>
+            <p id="cv-availability">
+                Votre disponibilité apparaîtra ici.
+            </p>
+
+            <h3>Centres d'intérêt</h3>
+            <p id="cv-interests">
+                Vos centres d'intérêt apparaîtront ici.
+            </p>
+
+        </div>
+
+        <button type="button" onclick="window.print()">
+            🖨️ Imprimer / Télécharger PDF
+        </button>
+
+    </section>
+
+</main>
+
+<!-- Connexion JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
