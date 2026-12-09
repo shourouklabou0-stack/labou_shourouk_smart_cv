@@ -352,3 +352,24 @@ textarea:disabled {
 .cv > *:nth-child(n+4) { animation-delay: 0.1s; }
 .cv > *:nth-child(n+8) { animation-delay: 0.2s; }
 .cv > *:nth-child(n+12) { animation-delay: 0.3s; }
+/* EXPÉRIENCES SUPPLÉMENTAIRES */
+.extra-exp {
+    border: 1px dashed var(--main-color);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 18px;
+    animation: fadeInUp 0.4s ease both;
+}
+
+.extra-exp h4 {
+    color: var(--main-color);
+}
+
+#addExperience {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.remove-exp {
+    background: #c0392b;
+}
