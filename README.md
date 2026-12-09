@@ -13,7 +13,11 @@ L'application permet de saisir les informations personnelles, académiques et pr
 - JavaScript : Interactivité et gestion des fonctionnalités.
 
 ## 3. Fonctionnalités principales
-
+-Aperçu en temps réel
+-Validation du formulaire
+-Impression 
+-Export PDF
+-Design responsive
 ### Informations personnelles
 - Ajout d'une photo de profil.
 - Saisie du nom, prénom, date de naissance et coordonnées.
@@ -61,7 +65,7 @@ https://shourouklabou0-stack.github.io/labou_shourouk_smart_cv/
 
 ## 5. Nouveautés explorées
 
-Durant ce projet, nous avons découvert et pratiqué plusieurs notions du développement Front-End :
+Durant ce projet, j'ai découvert et pratiqué plusieurs notions du développement Front-End :
 
 - La création de formulaires interactifs en HTML.
 - La manipulation du DOM avec JavaScript.
