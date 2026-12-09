@@ -54,10 +54,10 @@ L'application permet de saisir les informations personnelles, académiques et pr
 ## 4. Lien vers le projet
 
 **GitHub Repository :**
-https://github.com/shourouklabou0-stack/Smart_CV
+https://github.com/shourouklabou0-stack/labou_shourouk_smart_cv
 
 **GitHub Pages – Application en ligne :**
-https://shourouklabou0-stack.github.io/Smart_CV/
+https://shourouklabou0-stack.github.io/labou_shourouk_smart_cv/
 
 ## 5. Nouveautés explorées
 
