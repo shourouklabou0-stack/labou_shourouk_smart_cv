@@ -324,7 +324,7 @@ function generateCV() {
 
     ].filter(Boolean).join(" - ");
 
-    const experience = [
+  const mainExperience = [
         getValue("position"),
         getValue("company"),
         getValue("contract"),
@@ -332,6 +332,29 @@ function generateCV() {
         getValue("experience")
 
     ].filter(Boolean).join("\n");
+
+       // Expériences supplémentaires ajoutées avec le bouton
+    const extraExperiences = Array.from(
+        document.querySelectorAll(".extra-exp")
+    ).map(function(block) {
+
+        const period = [
+            block.querySelector(".exp-start").value,
+            block.querySelector(".exp-end").value
+        ].filter(Boolean).join(" - ");
+
+        return [
+            block.querySelector(".exp-position").value.trim(),
+            block.querySelector(".exp-company").value.trim(),
+            period,
+            block.querySelector(".exp-desc").value.trim()
+        ].filter(Boolean).join("\n");
+
+    }).filter(Boolean);
+
+    const experience = [mainExperience, ...extraExperiences]
+        .filter(Boolean)
+        .join("\n\n");
 
     display("cv-experience", experience);
 
@@ -528,6 +551,8 @@ form.addEventListener("reset", function() {
         photo.style.display = "none";
 
 
+               // Supprimer les expériences supplémentaires
+        document.getElementById("extraExperiences").innerHTML = "";
         // Réinitialiser le modèle
         document.getElementById("cv").classList.remove(
             "modern",
@@ -549,3 +574,52 @@ form.addEventListener("reset", function() {
 
     }, 0);
 });
+// =====================================
+// 6. EXPÉRIENCES SUPPLÉMENTAIRES
+// =====================================
+
+// Ajouter un nouveau bloc d'expérience dans le formulaire
+function addExperience() {
+
+    const container = document.getElementById("extraExperiences");
+
+    const block = document.createElement("div");
+    block.className = "extra-exp";
+
+    block.innerHTML = `
+        <h4>Expérience supplémentaire</h4>
+
+        <label>Poste occupé</label>
+        <input type="text" class="exp-position" placeholder="Ex: Stagiaire">
+
+        <label>Nom de l'entreprise</label>
+        <input type="text" class="exp-company" placeholder="Nom de l'entreprise">
+
+        <label>Date de début</label>
+        <input type="month" class="exp-start">
+
+        <label>Date de fin</label>
+        <input type="month" class="exp-end">
+
+        <label>Description des missions</label>
+        <textarea class="exp-desc" placeholder="Décrivez vos missions..."></textarea>
+
+        <button type="button" class="remove-exp">Supprimer</button>
+    `;
+
+    container.appendChild(block);
+}
+
+// Clic sur le bouton "Ajouter une expérience"
+document.getElementById("addExperience")
+    .addEventListener("click", addExperience);
+
+// Clic sur "Supprimer" (fonctionne pour tous les blocs ajoutés)
+document.getElementById("extraExperiences")
+    .addEventListener("click", function(event) {
+
+        if (event.target.classList.contains("remove-exp")) {
+            event.target.closest(".extra-exp").remove();
+            generateCV();
+        }
+    });
