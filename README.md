@@ -37,6 +37,7 @@ L'application permet de saisir les informations personnelles, académiques et pr
 - Ajout des postes occupés et entreprises.
 - Choix du type de contrat.
 - Dates et description des missions.
+- Ajout de plusieurs expériences grâce au bouton « Ajouter une expérience ».
 
 ### Compétences et langues
 - Sélection des compétences informatiques et personnelles.
@@ -74,6 +75,8 @@ Durant ce projet, j'ai découvert et pratiqué plusieurs notions du développeme
 - La personnalisation dynamique du contenu avec CSS et JavaScript.
 - L'utilisation de GitHub pour héberger et partager un projet.
 - La publication d'un site web avec GitHub Pages.
+- La création dynamique d'éléments HTML avec document.createElement().
+- L'ajout d'animations CSS avec @keyframes.
 
 ## 6. Difficultés rencontrées
 
