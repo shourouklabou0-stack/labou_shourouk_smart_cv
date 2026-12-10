@@ -45,138 +45,137 @@ function display(id, value, defaultText = "Non renseigné") {
 // 2. VALIDATION DU FORMULAIRE
 // =====================================
 
+// =====================================
+// 2. VALIDATION DU FORMULAIRE
+// =====================================
+
+const namePattern = /^[\p{L}\s'-]+$/u;
+
+// Afficher / effacer le message sous un champ
+function setError(input, message) {
+    let span = input.parentElement.querySelector(
+        `.error[data-for="${input.id}"]`
+    );
+
+    if (!span) {
+        span = document.createElement("span");
+        span.className = "error";
+        span.dataset.for = input.id;
+        input.insertAdjacentElement("afterend", span);
+    }
+
+    span.textContent = message;
+    input.classList.toggle("invalid", message !== "");
+}
+
+// Règles de chaque champ : retourne un message d'erreur ou ""
+const rules = {
+
+    lastname() {
+        const v = getValue("lastname");
+        if (v === "") return "Le nom est obligatoire.";
+        if (!namePattern.test(v)) return "Le nom doit contenir uniquement des lettres.";
+        return "";
+    },
+
+    firstname() {
+        const v = getValue("firstname");
+        if (v === "") return "Le prénom est obligatoire.";
+        if (!namePattern.test(v)) return "Le prénom doit contenir uniquement des lettres.";
+        return "";
+    },
+
+    email() {
+        const v = getValue("email");
+        if (v === "") return "L'adresse email est obligatoire.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Veuillez saisir une adresse email valide.";
+        return "";
+    },
+
+    phone() {
+        const v = getValue("phone");
+        const digits = v.replace(/\D/g, "");
+        if (v === "") return "Le numéro de téléphone est obligatoire.";
+        if (!/^[+0-9\s().-]+$/.test(v)) return "Le téléphone ne doit contenir que des chiffres.";
+        if (digits.length < 8 || digits.length > 15) return "Le téléphone doit contenir entre 8 et 15 chiffres.";
+        return "";
+    },
+
+    birthdate() {
+        const v = getValue("birthdate");
+        if (v && new Date(v) > new Date()) return "La date de naissance ne peut pas être dans le futur.";
+        return "";
+    },
+
+    city() {
+        const v = getValue("city");
+        if (v && !namePattern.test(v)) return "La ville doit contenir uniquement des lettres.";
+        return "";
+    },
+
+    nationality() {
+        const v = getValue("nationality");
+        if (v && !namePattern.test(v)) return "Veuillez saisir une nationalité valide (lettres uniquement).";
+        return "";
+    },
+
+    linkedin() { return checkURL("linkedin", "Veuillez saisir un lien LinkedIn valide (https://...)."); },
+
+    website()  { return checkURL("website", "Veuillez saisir un site web valide (https://...)."); },
+
+    studyEnd() {
+        const s = getValue("studyStart"), e = getValue("studyEnd");
+        if (s && e && e < s) return "La date de fin doit être après la date de début.";
+        return "";
+    },
+
+    workEnd() {
+        if (document.getElementById("currentlyWorking").checked) return "";
+        const s = getValue("workStart"), e = getValue("workEnd");
+        if (s && e && e < s) return "La date de fin doit être après la date de début.";
+        return "";
+    }
+};
+
+function checkURL(id, message) {
+    const v = getValue(id);
+    if (v === "") return "";
+    try {
+        const url = new URL(v);
+        if (!["http:", "https:"].includes(url.protocol) || !url.hostname.includes(".")) {
+            return message;
+        }
+        return "";
+    } catch {
+        return message;
+    }
+}
+
+// Valider un seul champ
+function validateField(id) {
+    const input = document.getElementById(id);
+    const message = rules[id]();
+    setError(input, message);
+    return message === "";
+}
+
+// Valider tout le formulaire
 function validateForm() {
+    let firstInvalid = null;
 
-    const form = document.getElementById("cvForm");
-
-    const lastname = document.getElementById("lastname");
-    const firstname = document.getElementById("firstname");
-    const email = document.getElementById("email");
-    const phone = document.getElementById("phone");
-    const birthdate = document.getElementById("birthdate");
-    const city = document.getElementById("city");
-    const nationality = document.getElementById("nationality");
-    const linkedin = document.getElementById("linkedin");
-    const website = document.getElementById("website");
-
-    const studyStart = document.getElementById("studyStart");
-    const studyEnd = document.getElementById("studyEnd");
-
-    const workStart = document.getElementById("workStart");
-    const workEnd = document.getElementById("workEnd");
-
-    // Effacer les anciens messages d'erreur
-    form.querySelectorAll("input, select, textarea").forEach(input => {
-        input.setCustomValidity("");
+    Object.keys(rules).forEach(function (id) {
+        if (!validateField(id) && !firstInvalid) {
+            firstInvalid = document.getElementById(id);
+        }
     });
 
-
-    // Expression régulière : lettres, espaces, tirets et apostrophes
-    const namePattern = /^[\p{L}\s'-]+$/u;
-
-
-    // Vérification du nom
-    if (lastname.value.trim() === "") {
-
-        lastname.setCustomValidity("Le nom est obligatoire.");
-
-    } else if (!namePattern.test(lastname.value.trim())) {
-
-        lastname.setCustomValidity(
-            "Le nom doit contenir uniquement des lettres."
-        );
+    if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstInvalid.focus();
+        return false;
     }
-
-
-    // Vérification du prénom
-    if (firstname.value.trim() === "") {
-
-        firstname.setCustomValidity("Le prénom est obligatoire.");
-
-    } else if (!namePattern.test(firstname.value.trim())) {
-
-        firstname.setCustomValidity(
-            "Le prénom doit contenir uniquement des lettres."
-        );
-    }
-
-
-    // Vérification de la ville
-    if (city.value.trim() !== "" &&
-        !namePattern.test(city.value.trim())) {
-
-        city.setCustomValidity(
-            "La ville doit contenir uniquement des lettres."
-        );
-    }
-
-
-    // Vérification de la nationalité
-    if (nationality.value.trim() !== "" &&
-        !namePattern.test(nationality.value.trim())) {
-
-        nationality.setCustomValidity(
-            "Veuillez saisir une nationalité valide."
-        );
-    }
-
-
-    // Vérification de l'email
-    if (email.value.trim() === "") {
-
-        email.setCustomValidity(
-            "L'adresse email est obligatoire."
-        );
-
-    } else if (!email.validity.valid) {
-
-        email.setCustomValidity(
-            "Veuillez saisir une adresse email valide."
-        );
-    }
-
-
-    // Vérification du téléphone
-    const digits = phone.value.replace(/\D/g, "");
-
-    if (phone.value.trim() === "") {
-
-        phone.setCustomValidity(
-            "Le numéro de téléphone est obligatoire."
-        );
-
-    } else if (
-        !/^[+0-9\s().-]+$/.test(phone.value) ||
-        digits.length < 8 ||
-        digits.length > 15
-    ) {
-
-        phone.setCustomValidity(
-            "Le téléphone doit contenir entre 8 et 15 chiffres."
-        );
-    }
-
-
-    // Vérification de la date de naissance
-    if (birthdate.value) {
-
-        const today = new Date();
-
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1).padStart(2, "0");
-        const day = String(today.getDate()).padStart(2, "0");
-
-        const todayString = `${year}-${month}-${day}`;
-
-        if (birthdate.value > todayString) {
-
-            birthdate.setCustomValidity(
-                "La date de naissance ne peut pas être dans le futur."
-            );
-        }
-    }
-
-
+    return true;
+}
     // Vérification des liens
     function checkURL(input, message) {
 
