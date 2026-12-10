@@ -565,9 +565,9 @@ form.addEventListener("reset", function() {
 
 
         // Effacer les messages de validation
-        form.querySelectorAll("input, select, textarea").forEach(input => {
-            input.setCustomValidity("");
-        });
+             // Effacer les messages d'erreur
+        form.querySelectorAll(".error").forEach(span => span.remove());
+        form.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
 
     }, 0);
 });
