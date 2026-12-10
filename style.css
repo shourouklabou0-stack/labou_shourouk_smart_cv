@@ -369,6 +369,17 @@ textarea:disabled {
     width: 100%;
     margin-top: 15px;
 }
+<style>
+    .error {
+        display: block;
+        color: #d93025;
+        font-size: 13px;
+        margin: 3px 0 8px;
+    }
+    input.invalid, select.invalid, textarea.invalid {
+        border: 2px solid #d93025 !important;
+    }
+</style>
 
 .remove-exp {
     background: #c0392b;
