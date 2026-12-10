@@ -469,31 +469,29 @@ function generateCV() {
         photo.style.display = "none";
     }
 }
-
-
 // =====================================
 // 4. MISE À JOUR AUTOMATIQUE
 // =====================================
 
 const form = document.getElementById("cvForm");
 
-// Mise à jour lorsque l'utilisateur écrit
-form.addEventListener("input", function(event) {
+form.addEventListener("input", function (event) {
 
-    // Effacer l'ancien message d'erreur du champ modifié
-    if (event.target.setCustomValidity) {
-        event.target.setCustomValidity("");
+    // Validation live du champ en cours de saisie
+    if (rules[event.target.id]) {
+        validateField(event.target.id);
     }
+
+    // Les dates dépendent l'une de l'autre
+    if (["studyStart", "studyEnd"].includes(event.target.id)) validateField("studyEnd");
+    if (["workStart", "workEnd"].includes(event.target.id)) validateField("workEnd");
 
     generateCV();
 });
 
-// Mise à jour lorsque l'utilisateur change une option
-form.addEventListener("change", function(event) {
+form.addEventListener("change", function (event) {
 
-    if (event.target.setCustomValidity) {
-        event.target.setCustomValidity("");
-    }
+    if (event.target.id === "currentlyWorking") validateField("workEnd");
 
     generateCV();
 });
